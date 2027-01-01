@@ -1,3 +1,79 @@
+## 3.1.1.189 
+- Updated to version [3.1.1.189](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.186 
+- Updated to version [3.1.1.186](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.164 
+- Updated to version [3.1.1.164](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.163 
+- Updated to version [3.1.1.163](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.161 
+- Updated to version [3.1.1.161](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.159 
+- Updated to version [3.1.1.159](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.157 
+- Updated to version [3.1.1.157](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.154 
+- Updated to version [3.1.1.154](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.147 
+- Updated to version [3.1.1.147](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.145 
+- Updated to version [3.1.1.145](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.141 
+- Updated to version [3.1.1.141](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.136 
+- Updated to version [3.1.1.136](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.135 
+- Updated to version [3.1.1.135](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.126 
+- Updated to version [3.1.1.126](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.122 
+- Updated to version [3.1.1.122](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.119 
+- Updated to version [3.1.1.119](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.115 
+- Updated to version [3.1.1.115](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.110 
+- Updated to version [3.1.1.110](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.71 
+- Updated to version [3.1.1.71](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.69 
+- Updated to version [3.1.1.69](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.68 
+- Updated to version [3.1.1.68](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.61 
+- Updated to version [3.1.1.61](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.55 
+- Updated to version [3.1.1.55](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.53 
+- Updated to version [3.1.1.53](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.51 
+- Updated to version [3.1.1.51](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.50 
+- Updated to version [3.1.1.50](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.45 
+- Updated to version [3.1.1.45](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.41 
+- Updated to version [3.1.1.41](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.39 
+- Updated to version [3.1.1.39](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.36 
+- Updated to version [3.1.1.36](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.35 
+- Updated to version [3.1.1.35](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.34 
+- Updated to version [3.1.1.34](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.33 
+- Updated to version [3.1.1.33](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.32 
+- Updated to version [3.1.1.32](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.31 
+- Updated to version [3.1.1.31](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.30 
+- Updated to version [3.1.1.30](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.29 
+- Updated to version [3.1.1.29](https://github.com/wmbusmeters/wmbusmeters/commits/master)
+## 3.1.1.28 
+- Updated to version [3.1.1.28](https://github.com/wmbusmeters/wmbusmeters/commits/master)
 ## 3.1.1.27 
 - Updated to version [3.1.1.27](https://github.com/wmbusmeters/wmbusmeters/commits/master)
 ## 3.1.1.26 

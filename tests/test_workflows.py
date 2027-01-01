@@ -1720,6 +1720,42 @@ def test_hook_log_lines(tmp):
         )
 
 
+def test_hook_without_broker(tmp):
+    """Without a broker run.sh leaves an empty, executable mosquitto_pub.sh. The hook
+    must say that nothing is published instead of running it (wmbusmeters#2233)."""
+    for addon in (EDGE, TEST):
+        run_text = (ROOT / addon / "run.sh").read_text()
+        check(
+            "will NOT be published" in run_text,
+            f"{addon}/run.sh warns that nothing is published without a broker",
+        )
+        block = _marked_block(addon, "send_meter_discovery.sh", "# BEGIN broker check", "# END broker check")
+        for label, content, publishes in (
+            ("an empty helper", "", False),
+            ("no helper", None, False),
+            ("a helper with a broker", "#!/bin/bash\n", True),
+        ):
+            ws = Path(tmp) / f"broker_{addon}_{label.replace(' ', '_')}"
+            ws.mkdir()
+            pub = ws / "mosquitto_pub.sh"
+            if content is not None:
+                pub.write_text(content)
+                pub.chmod(0o755)
+            script = (
+                _hook_log_block(addon)
+                + "\nNAME=Water\n"
+                + block.replace("/wmbusmeters/mosquitto_pub.sh", str(pub))
+                + "\necho PUBLISHING\n"
+            )
+            r = subprocess.run(["bash", "-c", script], capture_output=True, text=True)
+            check(r.returncode == 0, f"{addon}: the hook exits cleanly with {label}")
+            check(("PUBLISHING" in r.stdout) == publishes, f"{addon}: publishing with {label}: {publishes}")
+            check(
+                ("no MQTT broker configured" in r.stderr) != publishes,
+                f"{addon}: the missing broker is logged with {label}: {not publishes}",
+            )
+
+
 def test_panel_meter_cards(tmp):
     """Every meter is a card with its name in the title, and the first column of
     a meter has one width, so the "=" of every row is in the same place."""
@@ -1749,8 +1785,10 @@ def test_panel_meter_cards(tmp):
 def test_telegramdetails_migration(tmp):
     """wmbusmeters master renamed addtelegramdetails=first to onchange.
     [edge] and [test] are built from master: their defaults use onchange and
-    a saved "first" becomes "onchange" once at start. The stable add-on is
-    built from a release that does not know onchange yet and keeps first."""
+    a saved "first" becomes "onchange" once at start. The stable add-on keeps
+    first until the next wmbusmeters release: that release copies edge into
+    stable (build_ha_addon_stable.yml), so stable then has onchange and the
+    migration too."""
     for addon in (EDGE, TEST):
         run_text = (ROOT / addon / "run.sh").read_text()
         defaults = [
@@ -1792,9 +1830,13 @@ def test_telegramdetails_migration(tmp):
                 f"{addon} addtelegramdetails {before!r}: migration {'is' if logged else 'is not'} logged",
             )
     stable = (ROOT / STABLE / "run.sh").read_text()
+    released = '"addtelegramdetails":"first"' in stable and "addtelegramdetails migration" not in stable
+    synced = ('"addtelegramdetails":"onchange"' in stable and '"addtelegramdetails":"first"' not in stable
+              and stable.count("# BEGIN addtelegramdetails migration") == 1)
     check(
-        '"addtelegramdetails":"first"' in stable and "addtelegramdetails migration" not in stable,
-        f"{STABLE}/run.sh keeps addtelegramdetails=first for the released wmbusmeters",
+        released or synced,
+        f"{STABLE}/run.sh either keeps first (before the next release) or, copied from edge, "
+        f"uses onchange with the migration",
     )
 
 
@@ -1813,9 +1855,22 @@ def test_test_debug_build_ships_libasan(tmp):
     )
 
 
+def test_xmq_is_pinned(tmp):
+    """send_meter_discovery.sh depends on the command line of xmq, so the add-ons
+    build a fixed commit of xmq and not whatever its master is today (wmbusmeters#2235)."""
+    for addon in (STABLE, EDGE, TEST):
+        dockerfile = (ROOT / addon / "Dockerfile").read_text()
+        check(
+            "clone --depth 1 https://github.com/libxmq/xmq.git" not in dockerfile
+            and len(re.findall(r"https://github\.com/libxmq/xmq\.git [0-9a-f]{40} ", dockerfile)) == 1,
+            f"{addon}/Dockerfile builds a pinned commit of xmq",
+        )
+
+
 def main():
     tests = [
         test_test_debug_build_ships_libasan,
+        test_xmq_is_pinned,
         test_workflows_parse_and_wiring,
         test_addon_configs,
         test_edge_version_step,
@@ -1855,6 +1910,7 @@ def main():
         test_no_deprecated_bashio_names,
         test_telegramdetails_migration,
         test_hook_log_lines,
+        test_hook_without_broker,
         test_panel_meter_cards,
     ]
     with tempfile.TemporaryDirectory() as tmp:
