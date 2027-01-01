@@ -23,7 +23,7 @@ RUN apk add --no-cache \
 # because GitHub returns HTTP 403 to the unauthenticated BuildKit request.
 RUN git clone --depth 1 https://github.com/steve-m/librtlsdr.git && \
     git clone --depth 1 https://github.com/wmbusmeters/wmbusmeters.git && \
-    git clone --depth 1 https://github.com/libxmq/xmq.git && \
+    git init -q xmq && git -C xmq fetch -q --depth 1 https://github.com/libxmq/xmq.git 465edc536911b4bc75def738ea3390141833d9d4 && git -C xmq checkout -q FETCH_HEAD && \
     git clone --depth 1 https://github.com/wmbusmeters/rtl-wmbus.git && \
     git clone --depth 1 https://github.com/merbanan/rtl_433.git && \
     git clone --depth 1 https://github.com/ED6E0F17/rtl_reset.git
@@ -46,6 +46,9 @@ RUN ./configure && \
         make DEBUG=true; \
     fi
 
+# xmq is pinned above to the last commit that accepts the command line which
+# send_meter_discovery.sh uses (wmbusmeters#2235). Do not go back to release 4.2.0:
+# built on Alpine it drops the units and device classes from the discovery.
 WORKDIR /xmq
 RUN ./configure && make VERBOSE= && make install
 

@@ -1855,9 +1855,22 @@ def test_test_debug_build_ships_libasan(tmp):
     )
 
 
+def test_xmq_is_pinned(tmp):
+    """send_meter_discovery.sh depends on the command line of xmq, so the add-ons
+    build a fixed commit of xmq and not whatever its master is today (wmbusmeters#2235)."""
+    for addon in (STABLE, EDGE, TEST):
+        dockerfile = (ROOT / addon / "Dockerfile").read_text()
+        check(
+            "clone --depth 1 https://github.com/libxmq/xmq.git" not in dockerfile
+            and len(re.findall(r"https://github\.com/libxmq/xmq\.git [0-9a-f]{40} ", dockerfile)) == 1,
+            f"{addon}/Dockerfile builds a pinned commit of xmq",
+        )
+
+
 def main():
     tests = [
         test_test_debug_build_ships_libasan,
+        test_xmq_is_pinned,
         test_workflows_parse_and_wiring,
         test_addon_configs,
         test_edge_version_step,
